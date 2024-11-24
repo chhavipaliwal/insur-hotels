@@ -116,39 +116,3 @@ export default function InstagramMoments({ website, hotels }: Props) {
     </>
   );
 }
-
-interface CardProps {
-  _id: string;
-  title: string;
-  url: string;
-  src: string;
-  description: string;
-  className?: string;
-}
-
-const items: CardProps[] = [
-  {
-    _id: '1',
-    title: 'Seraibagh',
-    url: '/instagram.jpg',
-    src: '/4.png',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum, error nemo ad libero consectetur laudantium vel temporibus?'
-  },
-  {
-    _id: '2',
-    title: 'Winged Villa',
-    url: '/instagram.jpg',
-    src: '/hotel-1.jpeg',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum, error nemo ad libero consectetur laudantium vel temporibus?'
-  },
-  {
-    _id: '3',
-    title: 'Riverwalk',
-    url: '/instagram.jpg',
-    src: '/3.png',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum, error nemo ad libero consectetur laudantium vel temporibus?'
-  }
-];

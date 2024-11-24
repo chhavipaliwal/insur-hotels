@@ -48,9 +48,9 @@ export default function Footer({ website, hotels }: Props) {
 
   return (
     <>
-      <div className="relative mt-24 flex w-full translate-y-0 flex-col items-center justify-between bg-secondary/30 bg-cover px-4 pb-12">
+      <div className="relative flex w-full translate-y-0 flex-col items-center justify-between bg-secondary/30 bg-cover px-4 pb-12">
         <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-between py-12">
-          <div className="mb-12 flex w-full items-center justify-between">
+          <div className="mb-12 flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="flex flex-col">
               <p className="text-xl font-semibold">
                 Subscribe to our Newsletter
@@ -93,7 +93,7 @@ export default function Footer({ website, hotels }: Props) {
               />
             </form>
           </div>
-          <div className="flex items-center justify-between gap-8">
+          <div className="flex flex-col-reverse items-center justify-between gap-8 md:flex-row">
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
                 <Icon icon="tabler:mail-filled" className="text-xl" />
@@ -141,7 +141,7 @@ export default function Footer({ website, hotels }: Props) {
                 className="w-48 object-contain"
               />
 
-              <div className="flex flex-col gap-4 sm:flex-row">
+              <div className="flex flex-row gap-4">
                 {website?.socials?.slice(0, 4).map((social) => (
                   <NextLink
                     href={social.url}

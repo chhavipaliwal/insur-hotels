@@ -59,7 +59,7 @@ export default function Navbar({ hotels, session }: Props) {
             </Dropdown>
           </li>
           <li>
-            <Link href={'#'}>About Us</Link>
+            <Link href={'/about'}>About Us</Link>
           </li>
           <li>
             <Link href={'#'}>Offers</Link>

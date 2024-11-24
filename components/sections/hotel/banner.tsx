@@ -100,6 +100,13 @@ export default function Banner({ hotel, weather }: Props) {
         });
         formik.resetForm();
         toast.success('Request sent successfully');
+        await fetch('/api/mail', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(values)
+        });
       } catch (error) {
         toast.error('Failed to book room');
         console.error(error);
