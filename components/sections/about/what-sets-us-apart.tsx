@@ -6,7 +6,7 @@ export default function WhatSetsUsApart() {
       <div className="mx-auto mt-24 flex max-w-[96rem] flex-col">
         <div className="flex flex-col items-center">
           <h2 className="text-4xl font-bold capitalize sm:text-6xl">
-            What <span className="text-primary">Sets Us Apart</span>
+            What <span className="text-primary">Sets Insur Apart</span>
           </h2>
         </div>
         <div className="no-scrollbar mt-12 flex overflow-x-scroll">

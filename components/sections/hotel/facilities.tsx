@@ -14,7 +14,7 @@ export default function Facilities({ hotel }: Props) {
         <div className="relative flex h-full w-full max-w-7xl flex-col items-center justify-between gap-12">
           <div className="flex w-full flex-col items-start justify-between gap-12 md:self-start">
             <h2 className="text-4xl font-medium md:text-7xl">
-              Exclusive <span className="text-primary">Premium</span> Facilities
+              About <span className="text-primary">Us</span>
             </h2>
             <p className="max-w-sm justify-end font-light">
               Our exclusive amenities include a luxurious swimming pool and

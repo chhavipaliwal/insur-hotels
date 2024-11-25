@@ -33,14 +33,14 @@ export default function WhenToVisit({ hotel, weather }: Props) {
             title={
               <>
                 <p
-                  className="flex items-center gap-2"
+                  className="flex gap-2"
                   dangerouslySetInnerHTML={{ __html: item.title }}
                 />
               </>
             }
           >
             <p
-              className="text-center text-default-500 md:text-start"
+              className="text-default-500 md:text-start"
               dangerouslySetInnerHTML={{ __html: item.description }}
             />
           </AccordionItem>

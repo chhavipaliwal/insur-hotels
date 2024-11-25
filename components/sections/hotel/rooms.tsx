@@ -1,6 +1,6 @@
 import { SwipeCarousel } from '@/components/ui/swipe-carousel';
 import { formatPrice } from '@/functions/utility';
-import { Room } from '@/lib/interface';
+import { Hotel, Room } from '@/lib/interface';
 import { cn } from '@/lib/utils';
 import { Icon } from '@iconify/react/dist/iconify.js';
 import {
@@ -20,11 +20,11 @@ import React from 'react';
 
 interface Props {
   rooms: Room[];
+  hotel: Hotel;
 }
 
-export default function Rooms({ rooms }: Props) {
+export default function Rooms({ rooms, hotel }: Props) {
   const [selected, setSelected] = React.useState<Room | null>(null);
-  const [index, setIndex] = React.useState(0);
   const deleteModal = useDisclosure();
 
   return (
@@ -37,12 +37,17 @@ export default function Rooms({ rooms }: Props) {
           <div className="relative flex h-full w-full max-w-7xl flex-col items-center justify-center gap-12">
             <div className="flex w-full flex-col items-center justify-between gap-4">
               <h2 className="w-full text-center text-4xl font-medium md:text-7xl">
-                The Best <span className="text-primary">Rooms</span> For You
+                The Best{' '}
+                <span className="text-primary">
+                  {hotel.slug === 'winged-villa' ? 'Villa' : 'Room'}
+                </span>{' '}
+                For You
               </h2>
               <p className="max-w-3xl text-center font-light">
-                These are some of the hotels that we highly recommend for you,
-                we guarantee the quality of the service, the food, the hotel
-                area and various other aspects.
+                These are some of the{' '}
+                {hotel.slug === 'winged-villa' ? 'villas' : 'rooms'} that we
+                highly recommend for you, we guarantee the quality of the
+                service, the food, the hotel area and various other aspects.
               </p>
             </div>
           </div>

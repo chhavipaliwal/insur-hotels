@@ -13,7 +13,7 @@ export default function Features({ website }: Props) {
         <div className="relative flex h-full w-full max-w-7xl flex-col items-center justify-between gap-12">
           <div className="md:self-start">
             <h2 className="text-4xl font-medium md:text-7xl">
-              What set {/* <br className="hidden md:block" /> */}
+              What sets {/* <br className="hidden md:block" /> */}
               <span className="text-primary">Insur</span> Apart?
             </h2>
           </div>

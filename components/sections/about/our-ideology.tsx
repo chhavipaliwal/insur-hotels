@@ -14,12 +14,17 @@ export default function OurIdeology() {
           </p>
         </div>
         <div>
-          <Image
-            src={'/about/about-ideology.webp'}
+          <video
+            src={'/about/about-ideology.mp4'}
             className="mx-auto mt-8 aspect-[3/1] w-full max-w-6xl rounded-xl rounded-tr-[30%] border-2 border-primary object-cover object-center"
-            alt=""
             height={400}
             width={800}
+            autoPlay
+            loop
+            muted
+            controls={false}
+            playsInline
+            preload="auto"
           />
         </div>
       </div>

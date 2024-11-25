@@ -41,7 +41,7 @@ export default function Main({ hotel, weather, rooms }: Props) {
         <>
           {hotel.offers.length > 0 && <Offer hotel={hotel} />}
           <Facilities hotel={hotel} />
-          <Rooms rooms={rooms} />
+          <Rooms rooms={rooms} hotel={hotel} />
         </>
       )
     },
