@@ -88,17 +88,19 @@ export default function InstagramMoments({ website, hotels }: Props) {
               <p className="text-[#787373]">
                 {website?.instagrammableMoment?.text}
               </p>
-              <Button
-                color="primary"
-                size="lg"
-                endContent={<Icon icon="tabler:arrow-right" fontSize={20} />}
-                as={Link}
-                href={`https://${website?.instagrammableMoment?.url}`}
-                target="_blank"
-                radius="full"
-              >
-                Follow us
-              </Button>
+              {website?.instagrammableMoment?.url && (
+                <Button
+                  color="primary"
+                  size="lg"
+                  endContent={<Icon icon="tabler:arrow-right" fontSize={20} />}
+                  as={Link}
+                  href={`https://${website?.instagrammableMoment?.url}`}
+                  target="_blank"
+                  radius="full"
+                >
+                  Follow us
+                </Button>
+              )}
             </div>
             <div className="mt-8 flex flex-col items-center gap-2 self-center rounded-xl bg-default p-4 pt-2 md:self-end">
               <span>Scan Here</span>

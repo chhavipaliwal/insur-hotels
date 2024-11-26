@@ -113,7 +113,11 @@ export const ParallaxScroll = ({
                 <h3 className="font-semibold">{el.name}</h3>
                 {el.url && getFaviconUrl(el.url) && (
                   <img
-                    src={`${getFaviconUrl(el.url)}`}
+                    src={
+                      el.favicon
+                        ? el.favicon
+                        : `${getFaviconUrl(el.url)}/favicon.ico`
+                    }
                     alt={el.name}
                     className="aspect-square rounded-full object-cover"
                     width={30}
@@ -139,7 +143,11 @@ export const ParallaxScroll = ({
                 <h3 className="font-semibold">{el.name}</h3>
                 {el.url && getFaviconUrl(el.url) && (
                   <img
-                    src={`${getFaviconUrl(el.url)}`}
+                    src={
+                      el.favicon
+                        ? el.favicon
+                        : `${getFaviconUrl(el.url)}/favicon.ico`
+                    }
                     alt={el.name}
                     className="aspect-square rounded-full object-cover"
                     width={30}
