@@ -184,10 +184,9 @@ export interface Socials {
 export interface Testimonial {
   _id: string;
   name: string;
-  src: string;
   comment: string;
-  preview: string;
-  file: File;
+  url: string;
+  favicon: string;
 }
 
 export interface Offer {

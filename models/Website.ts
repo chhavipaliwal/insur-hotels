@@ -53,8 +53,9 @@ const websiteSchema = new mongoose.Schema<WebsiteInterface>(
     testimonials: [
       {
         name: String,
-        src: String,
-        comment: String
+        url: String,
+        comment: String,
+        favicon: String
       }
     ],
     addedBy: {

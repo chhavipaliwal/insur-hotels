@@ -10,7 +10,8 @@ import {
   ModalContent,
   ModalFooter,
   ModalHeader,
-  Progress
+  Progress,
+  Tooltip
 } from '@nextui-org/react';
 import { Icon } from '@iconify/react/dist/iconify.js';
 import { IconPencil, IconTrash, IconPlus, IconX } from '@tabler/icons-react';
@@ -32,25 +33,6 @@ export default function Testimonials({ website }: Props) {
     },
     onSubmit: async (values) => {
       try {
-        if (values.testimonials.length > 0) {
-          setProgressMessage('Uploading files...');
-          for (let i = 0; i < values.testimonials.length; i++) {
-            if (values.testimonials[i].preview) {
-              let filename = `website/testimonials/testimonial-${i}.${values.testimonials[i].file?.name.split('.').pop()}`;
-              const formData = new FormData();
-              formData.append('file', values.testimonials[i].file);
-              formData.append('filename', filename);
-              await fetch(`/api/s3-upload`, {
-                method: 'POST',
-                body: formData
-              }).then(async (res) => {
-                const data = await res.json();
-                values.testimonials[i].src = data.url;
-                setStepCount((prev) => prev + 1);
-              });
-            }
-          }
-        }
         await fetch(`/api/website`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -67,7 +49,7 @@ export default function Testimonials({ website }: Props) {
   const handleAddTestimonial = () => {
     formik.setFieldValue('testimonials', [
       ...formik.values.testimonials,
-      { name: '', comment: '', src: '' }
+      { name: '', comment: '', url: '', favicon: '' }
     ]);
   };
 
@@ -76,22 +58,6 @@ export default function Testimonials({ website }: Props) {
       (_, i) => i !== index
     );
     formik.setFieldValue('testimonials', updatedTestimonials);
-    if (formik.values.testimonials[index].src) {
-      const filename =
-        formik.values.testimonials[index].src.split('amazonaws.com/')[1];
-      await fetch(`/api/s3-upload`, {
-        method: 'DELETE',
-        body: JSON.stringify({ filename })
-      })
-        .then(async (res) => {
-          const data = await res.json();
-          console.log(data);
-        })
-        .catch((error) => {
-          console.error(error);
-          toast.error('Something went wrong');
-        });
-    }
   };
 
   return (
@@ -110,7 +76,7 @@ export default function Testimonials({ website }: Props) {
             {formik.values.testimonials.map((item, index) => (
               <div
                 key={index}
-                className="group relative flex max-w-xs flex-col"
+                className="group relative flex max-w-xs flex-col rounded-2xl border p-2"
               >
                 <Button
                   variant="flat"
@@ -123,60 +89,7 @@ export default function Testimonials({ website }: Props) {
                 >
                   <IconX size={18} />
                 </Button>
-                <div className="relative w-full rounded-2xl bg-default">
-                  <input
-                    id={`testimonial-photo-${index}`}
-                    name={`testimonial-photo-${index}`}
-                    type="file"
-                    className="hidden"
-                    accept="image/*"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        const selectedFile: File = e.target.files[0];
-                        const reader = new FileReader();
-                        reader.onload = () => {
-                          const imageData = reader.result as string;
-                          formik.setFieldValue(
-                            `testimonials[${index}].file`,
-                            selectedFile
-                          );
-                          formik.setFieldValue(
-                            `testimonials[${index}].preview`,
-                            imageData
-                          );
-                        };
-                        reader.readAsDataURL(selectedFile);
-                      }
-                    }}
-                  />
-                  {formik.values.testimonials[index].src ||
-                  formik.values.testimonials[index].preview ? (
-                    <>
-                      <Image
-                        src={
-                          formik.values.testimonials[index].preview
-                            ? formik.values.testimonials[index].preview
-                            : item.src
-                        }
-                        className="aspect-square rounded-2xl object-cover"
-                        alt="testimonial"
-                      />
-                      <label
-                        htmlFor={`testimonial-photo-${index}`}
-                        className="absolute inset-0 z-10 flex h-full w-full items-center justify-center rounded-2xl opacity-0 transition-all hover:bg-black/30 hover:opacity-100"
-                      >
-                        <IconPencil size={36} className="text-white" />
-                      </label>
-                    </>
-                  ) : (
-                    <label
-                      htmlFor={`testimonial-photo-${index}`}
-                      className="inset-0 z-10 flex aspect-square w-full items-center justify-center rounded-2xl border border-dashed border-default bg-white transition-all"
-                    >
-                      <Link as={'span'}>Select an image</Link>
-                    </label>
-                  )}
-                </div>
+
                 <div className="mt-4 flex flex-col gap-2">
                   <Input
                     label="Title"
@@ -201,11 +114,43 @@ export default function Testimonials({ website }: Props) {
                       );
                     }}
                   />
+                  <Input
+                    label="URL"
+                    value={formik.values.testimonials[index].url}
+                    name="url"
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        `testimonials[${index}].url`,
+                        e.target.value
+                      );
+                    }}
+                  />
+                  <Input
+                    label="Image URL (Optional)"
+                    value={formik.values.testimonials[index].favicon}
+                    name="favicon"
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        `testimonials[${index}].favicon`,
+                        e.target.value
+                      );
+                    }}
+                    description={
+                      <Tooltip
+                        className="max-w-56"
+                        content={
+                          'Image URL is only required if the favicon is not available/blurred'
+                        }
+                      >
+                        <Icon icon="tabler:info-circle-filled" />
+                      </Tooltip>
+                    }
+                  />
                 </div>
               </div>
             ))}
             {formik.values.testimonials.length < 15 && (
-              <div className="relative flex aspect-square w-full max-w-xs flex-col rounded-2xl border border-dashed border-default-500">
+              <div className="relative flex h-full min-h-24 w-full max-w-xs flex-col rounded-2xl border border-dashed border-default-500">
                 <div className="ga-2 absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 transform flex-col items-center justify-center">
                   <Button
                     variant="flat"
@@ -238,58 +183,6 @@ export default function Testimonials({ website }: Props) {
           </div>
         </form>
       </div>
-      <Modal
-        backdrop="blur"
-        scrollBehavior="inside"
-        isOpen={formik.isSubmitting}
-        isDismissable={false}
-        hideCloseButton
-        isKeyboardDismissDisabled={false}
-      >
-        <ModalContent>
-          <>
-            <ModalHeader className="flex-col items-center">
-              <Icon
-                icon="tabler:cloud"
-                fontSize={54}
-                className="text-primary"
-              />
-              <h2 className="mt-4 max-w-xs text-center text-base">Uploading</h2>
-            </ModalHeader>
-            <ModalBody className="items-center text-sm">
-              <Progress
-                value={
-                  (stepCount * 100) /
-                  formik.values.testimonials.filter((item) => item.preview)
-                    .length
-                }
-                className="mb-4"
-              />
-              <p>
-                {progressMessage} {stepCount}/
-                {
-                  formik.values.testimonials.filter((item) => item.preview)
-                    .length
-                }
-              </p>
-            </ModalBody>
-            <ModalFooter>
-              <Button
-                color="primary"
-                onClick={() => {
-                  formik.setSubmitting(false);
-                  router.refresh();
-                }}
-                fullWidth
-                variant="bordered"
-                className="hidden"
-              >
-                Cancel
-              </Button>
-            </ModalFooter>
-          </>
-        </ModalContent>
-      </Modal>
     </>
   );
 }
