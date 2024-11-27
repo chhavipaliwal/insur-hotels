@@ -371,9 +371,6 @@ export default function RoomTypes({ roomTypes }: RoomProps) {
         topContentPlacement="outside"
         onSelectionChange={setSelectedKeys}
         onSortChange={setSortDescriptor}
-        onRowAction={(key) => {
-          router.push(`/dashboard/roomTypes/${key}`);
-        }}
         className="cursor-pointer"
       >
         <TableHeader columns={headerColumns}>

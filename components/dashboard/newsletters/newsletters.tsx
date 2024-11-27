@@ -33,7 +33,6 @@ import {
 } from '@nextui-org/react';
 import { IconTableExport } from '@tabler/icons-react';
 import { useFormik } from 'formik';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { toast } from 'sonner';
@@ -378,9 +377,6 @@ export default function Newsletters({ newsletters }: Props) {
         topContentPlacement="outside"
         onSelectionChange={setSelectedKeys}
         onSortChange={setSortDescriptor}
-        onRowAction={(key) => {
-          router.push(`/dashboard/newsletters/${key}`);
-        }}
         className="cursor-pointer"
       >
         <TableHeader columns={headerColumns}>
