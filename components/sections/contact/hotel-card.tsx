@@ -302,13 +302,15 @@ export default function HotelCard({ hotel }: Props) {
         </Card>
         <div className="flex flex-1 flex-col gap-4">
           {formik.values.image ? (
-            <Image
-              className="h-full w-full rounded-3xl object-cover"
-              src={formik.values.image || '/banner.png'}
-              alt="hotel"
-              width={500}
-              height={300}
-            />
+            <Link href={hotel}>
+              <Image
+                className="h-full w-full rounded-3xl object-cover"
+                src={formik.values.image || '/banner.png'}
+                alt="hotel"
+                width={500}
+                height={300}
+              />
+            </Link>
           ) : (
             <Skeleton className="h-full rounded-3xl before:!duration-1000">
               <div className="h-24 rounded-lg bg-default-300"></div>
