@@ -13,7 +13,8 @@ import {
   ModalContent,
   Modal,
   ModalHeader,
-  useDisclosure
+  useDisclosure,
+  Tooltip
 } from '@nextui-org/react';
 import { useFormik } from 'formik';
 import { toast } from 'sonner';
@@ -302,14 +303,25 @@ export default function HotelCard({ hotel }: Props) {
         </Card>
         <div className="flex flex-1 flex-col gap-4">
           {formik.values.image ? (
-            <Link href={hotel}>
+            <Link
+              href={hotel}
+              className="group relative min-w-64 overflow-hidden rounded-3xl"
+            >
               <Image
-                className="h-full w-full rounded-3xl object-cover"
+                className="h-full w-full rounded-3xl object-cover transition-all hover:scale-[1.005] hover:shadow-md"
                 src={formik.values.image || '/banner.png'}
                 alt="hotel"
                 width={500}
                 height={300}
               />
+              <div className="absolute inset-0 h-full w-full bg-black bg-opacity-0 transition-all group-hover:bg-opacity-50" />
+              <div className="absolute left-0 top-0 z-10 flex h-full w-full flex-col items-center justify-center p-4 text-white opacity-0 transition-all group-hover:opacity-100">
+                <div className="flex items-center text-7xl">
+                  <h2 className="text-center uppercase">Explore</h2>
+                  <Icon icon="radix-icons:arrow-top-right" className="" />
+                </div>
+                <h3 className="text-lg">{formik.values.hotel}</h3>
+              </div>
             </Link>
           ) : (
             <Skeleton className="h-full rounded-3xl before:!duration-1000">
