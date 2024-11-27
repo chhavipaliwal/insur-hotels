@@ -368,6 +368,7 @@ export default function Users({ users }: UsersProps) {
               endContent={<Icon icon={'tabler:plus'} />}
               as={Link}
               href="/dashboard/users/new"
+              className="hidden"
             >
               Add New
             </Button>
@@ -529,8 +530,8 @@ const columns = [
   { name: 'NAME', uid: 'name', sortable: true },
   { name: 'ROLE', uid: 'role', sortable: true },
   { name: 'STATUS', uid: 'status', sortable: true },
-  { name: 'UPDATED AT', uid: 'updatedAt', sortable: true },
-  { name: 'ACTIONS', uid: 'actions' }
+  { name: 'UPDATED AT', uid: 'updatedAt', sortable: true }
+  // { name: 'ACTIONS', uid: 'actions' }
 ];
 
 const statusOptions = [
