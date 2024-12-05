@@ -38,6 +38,7 @@ export default function Banner({ website }: Props) {
             {...fadeAnimation} // Spread the animation properties
           >
             <Image
+              unoptimized
               alt="banner"
               src={images && images[currentIndex]}
               className="absolute top-0 aspect-video min-h-screen w-full object-cover"
