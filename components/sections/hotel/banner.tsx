@@ -119,6 +119,7 @@ export default function Banner({ hotel, weather }: Props) {
       <div className="relative flex min-h-screen overflow-y-hidden">
         {isImage(hotel.banner.src) ? (
           <Image
+            unoptimized
             src={hotel.banner.src}
             className="absolute top-0 aspect-video min-h-screen w-full object-cover"
             loading="lazy"
