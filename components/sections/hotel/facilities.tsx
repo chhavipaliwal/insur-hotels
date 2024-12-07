@@ -16,10 +16,10 @@ export default function Facilities({ hotel }: Props) {
             <h2 className="text-4xl font-medium md:text-7xl">
               About <span className="text-primary">Us</span>
             </h2>
-            <p className="max-w-sm justify-end font-light">
+            <p className="max-w-md justify-end font-light text-default-500">
               Our exclusive amenities include a luxurious swimming pool and
               breathtaking integrated views. Every corner is meticulously
-              designed to create an exceptional ambiance
+              designed to create an exceptional ambiance.
             </p>
           </div>
         </div>
@@ -47,10 +47,12 @@ export default function Facilities({ hotel }: Props) {
                 height={180}
               />
               <div className="mt-4">
-                <h3 className="text-xl capitalize">{item.name}</h3>
+                <h3 className="text-xl font-semibold capitalize">
+                  {item.name}
+                </h3>
                 <p
                   title={item.description}
-                  className="h-[3.75rem] overflow-hidden overflow-ellipsis text-sm font-light text-default-500"
+                  className="line-clamp-3 font-light text-default-500"
                 >
                   {item.description}
                 </p>
@@ -60,21 +62,21 @@ export default function Facilities({ hotel }: Props) {
         </div>
         {/* other facilities */}
         <div className="relative mt-24 flex h-full w-full max-w-7xl flex-col items-start justify-between gap-12">
-          <div className="flex w-full flex-col items-center justify-between gap-12 md:flex-row md:items-start">
+          <div className="flex w-full flex-col items-center justify-between gap-4 md:flex-row md:items-start">
             <h2 className="text-4xl font-medium md:text-7xl">
               Other <span className="text-primary">Existing</span> Facilities
             </h2>
             <div className="grid grid-cols-3 gap-8">
               {hotel.otherFacilities.map((item) => (
-                <div key={item.name} className="flex w-28 flex-col">
+                <div key={item.name} className="flex w-32 flex-col">
                   <Image
                     alt="hotel"
                     src={item.src}
                     className="aspect-square rounded-full object-cover"
-                    width={150}
-                    height={150}
+                    width={200}
+                    height={200}
                   />
-                  <p className="mt-2 text-center text-sm font-light capitalize leading-tight text-[#414243]">
+                  <p className="mt-2 text-center font-light capitalize leading-tight text-default-500">
                     {item.name}
                   </p>
                 </div>

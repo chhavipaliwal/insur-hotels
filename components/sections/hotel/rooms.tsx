@@ -43,7 +43,7 @@ export default function Rooms({ rooms, hotel }: Props) {
                 </span>{' '}
                 For You
               </h2>
-              <p className="max-w-3xl text-center font-light">
+              <p className="max-w-3xl text-center font-light text-default-500">
                 These are some of the{' '}
                 {hotel.slug === 'winged-villa' ? 'villas' : 'rooms'} that we
                 highly recommend for you, we guarantee the quality of the
