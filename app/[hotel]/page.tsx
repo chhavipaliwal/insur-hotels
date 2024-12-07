@@ -35,17 +35,17 @@ export async function generateMetadata({
     const hotel: Hotel = await res.json();
 
     return {
-      title: hotel.pageTitle,
-      description: hotel.metaDescription,
-      keywords: hotel.keywords,
+      title: hotel?.pageTitle,
+      description: hotel?.metaDescription,
+      keywords: hotel?.keywords,
       openGraph: {
-        title: hotel.pageTitle,
-        description: hotel.metaDescription,
-        images: hotel.og
+        title: hotel?.pageTitle,
+        description: hotel?.metaDescription,
+        images: hotel?.og
       },
       twitter: {
         card: 'summary_large_image',
-        images: hotel.og
+        images: hotel?.og
       }
     };
   } else {

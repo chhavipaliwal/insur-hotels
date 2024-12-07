@@ -23,15 +23,15 @@ interface Props {
 export default function Overview({ website }: Props) {
   const formik = useFormik({
     initialValues: {
-      pageTitle: website.pageTitle,
-      metaDescription: website.metaDescription,
-      og: website.og,
+      pageTitle: website?.pageTitle,
+      metaDescription: website?.metaDescription,
+      og: website?.og,
       keywords: website.keywords,
-      title: website.name,
-      description: website.description,
-      url: website.url,
-      email: website.email,
-      phone: website.phone,
+      title: website?.name,
+      description: website?.description,
+      url: website?.url,
+      email: website?.email,
+      phone: website?.phone,
       preview: '',
       file: new File([''], '', { type: 'image/jpeg' })
     },
