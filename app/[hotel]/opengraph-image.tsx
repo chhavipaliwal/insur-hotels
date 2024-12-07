@@ -16,7 +16,6 @@ export default async function Image({ params }: { params: { hotel: string } }) {
     if (!res.ok) {
       throw new Error('Failed to fetch');
     }
-    console.log('res', res);
     return res.json();
   });
 
