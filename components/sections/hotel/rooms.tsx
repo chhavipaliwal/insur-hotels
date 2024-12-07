@@ -100,7 +100,7 @@ export default function Rooms({ rooms, hotel }: Props) {
                     fullWidth
                     radius="full"
                     as={Link}
-                    href="/contact"
+                    href={`/contact?hotel=${hotel.slug}`}
                   >
                     Book Now
                   </Button>
