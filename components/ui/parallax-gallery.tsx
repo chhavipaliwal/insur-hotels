@@ -10,10 +10,15 @@ import {
   ModalContent,
   ScrollShadow,
   useDisclosure,
-  Button
+  Button,
+  ModalHeader
 } from '@nextui-org/react';
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { IconArrowNarrowLeft, IconArrowNarrowRight } from '@tabler/icons-react';
+import {
+  IconArrowNarrowLeft,
+  IconArrowNarrowRight,
+  IconX
+} from '@tabler/icons-react';
 
 export const ParallaxGallery = ({
   images,
@@ -155,7 +160,18 @@ export const ParallaxGallery = ({
         <ModalContent className="rounded-[30px]">
           {(onClose) => (
             <>
-              <ModalBody className="relative flex h-[80vh] select-none flex-col items-center pb-6 pt-12">
+              <ModalHeader className="items-center justify-end">
+                {/* <h2 className="text-center text-xl font-bold">Gallery</h2> */}
+                <Button
+                  aria-label="Scroll Left"
+                  className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
+                  isIconOnly
+                  onClick={onClose}
+                >
+                  <IconX className="h-5 w-5 text-gray-500" />
+                </Button>
+              </ModalHeader>
+              <ModalBody className="relative flex h-[80vh] select-none flex-col items-center pb-6">
                 <div className="relative h-full w-full">
                   <AnimatePresence custom={direction}>
                     <motion.div
