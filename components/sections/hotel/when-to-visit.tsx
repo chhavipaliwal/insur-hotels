@@ -25,7 +25,7 @@ export default function WhenToVisit({ hotel, weather }: Props) {
           />
         </div>
       </div>
-      <Accordion className="mt-8">
+      <Accordion className="mt-8" defaultExpandedKeys={['1']}>
         {hotel.whenToVisit.timing.map((item) => (
           <AccordionItem
             key={item._id}
