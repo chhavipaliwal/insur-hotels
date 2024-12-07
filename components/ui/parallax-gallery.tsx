@@ -181,7 +181,7 @@ export const ParallaxGallery = ({
                     </motion.div>
                   </AnimatePresence>
                 </div>
-                <div className="mr-10 flex w-full justify-center gap-2 sm:justify-end">
+                <div className="mx-auto flex w-full justify-center gap-2 sm:justify-end">
                   <Button
                     aria-label="Scroll Left"
                     className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
