@@ -6,6 +6,7 @@ import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
+  DropdownSection,
   DropdownTrigger
 } from '@nextui-org/react';
 import Link from 'next/link';
@@ -26,6 +27,21 @@ export default function Navbar({ hotels, session }: Props) {
   if (pathname.includes('/auth') || pathname.includes('/dashboard'))
     return null;
 
+  const locations = [
+    {
+      label: 'Ranthambore',
+      route: 'seraibagh'
+    },
+    {
+      label: 'Jim Corbett',
+      route: 'riverwalk'
+    },
+    {
+      label: 'Bhimtal',
+      route: 'winged-villa'
+    }
+  ];
+
   return (
     <div className="mx-auto flex max-w-7xl items-center justify-between bg-background p-4">
       <div className="flex items-center gap-4 lg:gap-12">
@@ -38,7 +54,7 @@ export default function Navbar({ hotels, session }: Props) {
             className="w-[100px]"
           />
         </Link>
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           <li>
             <Dropdown className="cursor-pointer backdrop-blur-sm">
               <DropdownTrigger>
@@ -59,17 +75,20 @@ export default function Navbar({ hotels, session }: Props) {
             </Dropdown>
           </li>
           <li>
-            <Link href={'/about'}>About Us</Link>
-          </li>
-          <li>
-            <Link href={'#'}>Offers</Link>
-          </li>
-          <li>
-            <Link href={'#'}>Membership</Link>
+            <Link href={'/about'} className="whitespace-nowrap">
+              About Us
+            </Link>
           </li>
           <li>
             <Link href={'/contact'}>Contact</Link>
           </li>
+          {locations.map((location) => (
+            <li>
+              <Link href={`/${location.route}`} className="whitespace-nowrap">
+                {location.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
       <div className="flex items-center gap-4">
@@ -118,7 +137,7 @@ export default function Navbar({ hotels, session }: Props) {
               radius="full"
               variant="bordered"
               as={Link}
-              className="hidden md:flex"
+              className="hidden sm:flex"
               href="/auth/login"
             >
               Login
@@ -128,14 +147,14 @@ export default function Navbar({ hotels, session }: Props) {
               color="primary"
               as={Link}
               href="/auth/register"
-              className="hidden md:flex"
+              className="hidden sm:flex"
             >
               Register
             </Button>
           </>
         )}
-        <div className="md:hidden">
-          <Dropdown aria-label="Locations">
+        <div className="lg:hidden">
+          <Dropdown aria-label="More of Us">
             <DropdownTrigger>
               <Button isIconOnly variant="light">
                 <Icon
@@ -146,24 +165,51 @@ export default function Navbar({ hotels, session }: Props) {
               </Button>
             </DropdownTrigger>
             <DropdownMenu>
-              <DropdownItem key="location" as={Link} href="/#locations">
-                Locations
-              </DropdownItem>
-              <DropdownItem key="about" as={Link} href="/about">
-                About Us
-              </DropdownItem>
-              <DropdownItem key="offers" as={Link} href="/offers">
-                Offers
-              </DropdownItem>
-              <DropdownItem key="membership" as={Link} href="/membership">
-                Membership
-              </DropdownItem>
-              <DropdownItem key="contact" as={Link} href="/contact">
-                Contact
-              </DropdownItem>
-              <DropdownItem key="contact" as={Link} href="/auth/login">
-                Login
-              </DropdownItem>
+              <DropdownSection title="More of Us" showDivider>
+                <DropdownItem key="about" as={Link} href="/about">
+                  About Us
+                </DropdownItem>
+                <DropdownItem key="contact" as={Link} href="/contact">
+                  Contact
+                </DropdownItem>
+              </DropdownSection>
+              <DropdownSection title="Locations" showDivider>
+                <DropdownItem key="seraibagh" as={Link} href="/seraibagh">
+                  Ranthambore
+                </DropdownItem>
+                <DropdownItem key="riverwalk" as={Link} href="/riverwalk">
+                  Jim Corbett
+                </DropdownItem>
+                <DropdownItem key="winged-villa" as={Link} href="/winged-villa">
+                  Bhimtal
+                </DropdownItem>
+              </DropdownSection>
+              <DropdownSection title="Authenticate">
+                <DropdownItem
+                  hidden
+                  className={session ? 'hidden' : ''}
+                  as={Link}
+                  href="/auth/login"
+                >
+                  Login
+                </DropdownItem>
+                <DropdownItem
+                  key="register"
+                  className={session ? 'hidden' : ''}
+                  as={Link}
+                  href="/auth/register"
+                >
+                  Register
+                </DropdownItem>
+                <DropdownItem
+                  key="logout"
+                  className={!session ? 'hidden' : ''}
+                  color="danger"
+                  onPress={() => signOut()}
+                >
+                  Logout
+                </DropdownItem>
+              </DropdownSection>
             </DropdownMenu>
           </Dropdown>
         </div>

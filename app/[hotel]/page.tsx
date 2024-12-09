@@ -66,7 +66,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <Banner hotel={hotel} weather={{} as Weather} />
+      <Banner hotel={hotel as Hotel} weather={{} as Weather} />
       <div className="mx-auto flex flex-col">
         <Main hotel={hotel} weather={{} as Weather} rooms={rooms} />
       </div>
