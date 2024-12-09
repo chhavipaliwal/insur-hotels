@@ -83,7 +83,7 @@ export default function Navbar({ hotels, session }: Props) {
             <Link href={'/contact'}>Contact</Link>
           </li>
           {locations.map((location) => (
-            <li>
+            <li key={location.route}>
               <Link href={`/${location.route}`} className="whitespace-nowrap">
                 {location.label}
               </Link>
