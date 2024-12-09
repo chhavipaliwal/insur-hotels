@@ -19,7 +19,9 @@ export default async function Page() {
   const newsletters: Newsletter[] = await getNewsletters();
   return (
     <>
-      <Newsletters newsletters={newsletters} />
+      {newsletters && newsletters.length > 0 && (
+        <Newsletters newsletters={newsletters} />
+      )}
     </>
   );
 }

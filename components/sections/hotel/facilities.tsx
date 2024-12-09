@@ -6,6 +6,15 @@ interface Props {
   hotel: Hotel;
 }
 
+const AboutUsMap: Record<string, string> = {
+  seraibagh:
+    'Seraibagh, in the heart of Ranthambore, is a perfect blend of luxury and nature. The property offers a cozy retreat with modern amenities and the chance to experience the thrill of safaris in the famous Ranthambore National Park. With a mix of nature, local culture, and comfort, Seraibagh is the ideal place to relax and explore.',
+  riverwalk:
+    'Riverwalk, located in the beautiful Jim Corbett, is a peaceful getaway surrounded by nature. Overlooking the river, it offers guests a chance to relax in a calm environment while being close to the wild beauty of Corbett National Park. Whether you want to enjoy a peaceful time or go on an exciting safari, Riverwalk provides the perfect balance of comfort and adventure.',
+  'winged-villa':
+    'Winged Villa, situated in the scenic Bhimtal, is a peaceful retreat offering breathtaking views of the lake and lush greenery. It provides a calm environment to relax and enjoy the beauty of nature while being close to local attractions. Winged Villa is the perfect place for anyone seeking a trelaxed and scenic escape in the hills of Bhimtal.'
+};
+
 export default function Facilities({ hotel }: Props) {
   // hotel.premiumFacilities = hotel.premiumFacilities.slice(0, 1);
   return (
@@ -16,10 +25,8 @@ export default function Facilities({ hotel }: Props) {
             <h2 className="text-4xl font-medium md:text-7xl">
               About <span className="text-primary">Us</span>
             </h2>
-            <p className="max-w-md justify-end font-light text-default-500">
-              Our exclusive amenities include a luxurious swimming pool and
-              breathtaking integrated views. Every corner is meticulously
-              designed to create an exceptional ambiance.
+            <p className="max-w-5xl justify-end font-light text-default-500">
+              {AboutUsMap[hotel.slug]}
             </p>
           </div>
         </div>

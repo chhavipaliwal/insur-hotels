@@ -13,7 +13,6 @@ import {
   TableRow,
   TableCell,
   Table,
-  ChipProps,
   Selection,
   Dropdown,
   DropdownTrigger,
