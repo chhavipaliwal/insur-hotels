@@ -1,3 +1,4 @@
+'use client';
 import { Hotel } from '@/lib/interface';
 import { cn } from '@nextui-org/react';
 import Image from 'next/image';
