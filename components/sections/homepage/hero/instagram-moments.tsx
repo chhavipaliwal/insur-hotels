@@ -71,7 +71,7 @@ export default function InstagramMoments({ website, hotels }: Props) {
             <Suspense fallback={<div>Loading...</div>}>
               <video
                 src={website?.instagrammableMoment?.video?.src}
-                className="flex h-full object-cover"
+                className="flex h-full scale-[1.05] object-cover"
                 muted
                 autoPlay
                 loop
