@@ -19,7 +19,7 @@ export default function OurJourney() {
 
   return (
     <>
-      <div className="mt-24 flex flex-col">
+      <div className="mx-auto mt-24 flex max-w-7xl flex-col px-4">
         <div className="flex flex-col items-start justify-center">
           <h2 className="text-center text-4xl font-bold sm:text-6xl">
             Our <span className="text-primary">Journey</span>

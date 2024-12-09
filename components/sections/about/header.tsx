@@ -3,7 +3,12 @@ import Image from 'next/image';
 export default function Header() {
   return (
     <>
-      <div className="mt-12 flex flex-col">
+      <div
+        className="mt-12 flex flex-col py-12"
+        style={{
+          backgroundImage: `url('/hero-1.png')`
+        }}
+      >
         <div className="flex flex-col items-center">
           <h2 className="text-center text-4xl font-bold uppercase sm:text-6xl">
             About <span className="text-primary">US</span>

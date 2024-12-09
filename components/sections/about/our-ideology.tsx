@@ -3,7 +3,12 @@ import Image from 'next/image';
 export default function OurIdeology() {
   return (
     <>
-      <div className="mt-12 flex flex-col">
+      <div
+        className="mt-12 flex flex-col px-4 py-12"
+        style={{
+          backgroundImage: `url('/hero-1.png')`
+        }}
+      >
         <div className="flex flex-col items-center justify-center">
           <h2 className="text-center text-4xl font-bold sm:text-6xl">
             Our <span className="text-primary">Ideology</span>
