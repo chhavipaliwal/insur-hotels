@@ -155,12 +155,12 @@ export default function Banner({ hotel, weather }: Props) {
                     alt="weather"
                     width={24}
                     height={24}
-                    src={weather?.current.condition.icon}
+                    src={weather?.current?.condition?.icon}
                     className="size-6"
                   />
                 }
                 as={Link}
-                href={`https://weather.com/weather/today/l/${weather?.location.lat},${weather?.location.lon}?par=apple`}
+                href={`https://weather.com/weather/today/l/${weather?.location?.lat},${weather?.location?.lon}?par=apple`}
                 target="_blank"
               >
                 {parseInt(weather?.current?.temp_c as any)}&deg;C
