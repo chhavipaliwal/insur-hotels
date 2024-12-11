@@ -55,7 +55,7 @@ export default function Navbar({ hotels, session }: Props) {
           />
         </Link>
         <ul className="hidden items-center gap-8 lg:flex">
-          <li>
+          {/* <li>
             <Dropdown className="cursor-pointer backdrop-blur-sm">
               <DropdownTrigger>
                 <span className="flex cursor-pointer items-center">
@@ -73,7 +73,7 @@ export default function Navbar({ hotels, session }: Props) {
                 ))}
               </DropdownMenu>
             </Dropdown>
-          </li>
+          </li> */}
           <li>
             <Link href={'/about'} className="whitespace-nowrap">
               About Us
