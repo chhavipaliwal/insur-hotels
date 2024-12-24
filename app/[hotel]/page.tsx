@@ -25,7 +25,7 @@ export async function generateStaticParams() {
   const hotels: Hotel[] = await getHotels();
 
   return hotels.map((hotel) => ({
-    slug: hotel.slug
+    hotel: hotel.slug
   }));
 }
 
