@@ -21,6 +21,14 @@ interface PageProps {
   };
 }
 
+export async function generateStaticParams() {
+  const hotels: Hotel[] = await getHotels();
+
+  return hotels.map((hotel) => ({
+    slug: hotel.slug
+  }));
+}
+
 export async function generateMetadata({
   params
 }: PageProps): Promise<Metadata> {
@@ -53,22 +61,26 @@ export async function generateMetadata({
   }
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({
+  params
+}: {
+  params: Promise<{ hotel: string }>;
+}) {
+  const { hotel } = await params;
   const hotels: Hotel[] = (await getHotels()) || ([] as Hotel[]);
   const website: Website = (await getWebsite()) || ({} as Website);
-  const rooms: Room[] =
-    (await getRoomsWithHotelId(params.hotel)) || ([] as Room[]);
+  const rooms: Room[] = (await getRoomsWithHotelId(hotel)) || ([] as Room[]);
 
   const res = await axios.get(
-    `${process.env.NEXTAUTH_URL}/api/hotels/name/${params.hotel}`
+    `${process.env.NEXTAUTH_URL}/api/hotels/name/${hotel}`
   );
-  const hotel: Hotel = res.data;
+  const hotelData: Hotel = res.data;
 
   return (
     <>
-      <Banner hotel={hotel as Hotel} weather={{} as Weather} />
+      <Banner hotel={hotelData as Hotel} weather={{} as Weather} />
       <div className="mx-auto flex flex-col">
-        <Main hotel={hotel} weather={{} as Weather} rooms={rooms} />
+        <Main hotel={hotelData} weather={{} as Weather} rooms={rooms} />
       </div>
       <Footer website={website} hotels={hotels} />
     </>
