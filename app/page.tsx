@@ -7,7 +7,7 @@ import InstagramMoments from '@/components/sections/homepage/hero/instagram-mome
 import Testimonials from '@/components/sections/homepage/hero/testimonials';
 import { getHotels, getWebsite } from '@/functions/get';
 import { Hotel, Website } from '@/lib/interface';
-import React, { useEffect } from 'react';
+import React from 'react';
 
 export default async function Home() {
   const hotels: Hotel[] = await getHotels();

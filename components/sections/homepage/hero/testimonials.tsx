@@ -1,8 +1,8 @@
 'use client';
 import { ParallaxScroll } from '@/components/ui/parallax-scroll';
 import { Website } from '@/lib/interface';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 
 interface Props {
   website: Website;
