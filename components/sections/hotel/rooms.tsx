@@ -88,9 +88,9 @@ export default function Rooms({ rooms, hotel }: Props) {
                 />
                 <div className="mt-2 flex w-full flex-wrap items-center justify-between">
                   <h3 className="font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm font-light leading-tight text-[#414243]">
+                  {/* <p className="mt-2 text-sm font-light leading-tight text-[#414243]">
                     starts from {formatPrice(item.price)}/night
-                  </p>
+                  </p> */}
                 </div>
                 <div className="mt-4 w-full">
                   <Button
