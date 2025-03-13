@@ -6,8 +6,6 @@ import {
   Image,
   Textarea,
   Button,
-  Avatar,
-  Badge,
   Divider,
   Link as NextLink,
   Progress,

@@ -14,9 +14,7 @@ import {
   TableCell,
   Table,
   ChipProps,
-  Chip,
   Selection,
-  Avatar,
   Dropdown,
   DropdownTrigger,
   Button,
@@ -36,7 +34,6 @@ import { useFormik } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
-import slugify from 'slugify';
 
 const statusColorMap: Record<string, ChipProps['color']> = {
   available: 'success',
