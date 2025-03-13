@@ -91,7 +91,7 @@ export default function Navbar({ hotels, session }: Props) {
           ))}
         </ul>
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2">
         {session ? (
           <>
             <Button
@@ -133,6 +133,15 @@ export default function Navbar({ hotels, session }: Props) {
           </>
         ) : (
           <>
+            <Button
+              radius="full"
+              variant="light"
+              as={Link}
+              className="hidden sm:flex"
+              href="/auth/login"
+            >
+              Login
+            </Button>
             <Button
               radius="full"
               variant="bordered"
