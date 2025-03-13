@@ -8,9 +8,5 @@ export default async function Login() {
   if (session) {
     redirect('/dashboard');
   }
-  return (
-    <>
-      <Register />
-    </>
-  );
+  return <>{/* <Register /> */}</>;
 }

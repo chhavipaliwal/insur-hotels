@@ -138,18 +138,9 @@ export default function Navbar({ hotels, session }: Props) {
               variant="bordered"
               as={Link}
               className="hidden sm:flex"
-              href="/auth/login"
+              href="/contact"
             >
-              Login
-            </Button>
-            <Button
-              radius="full"
-              color="primary"
-              as={Link}
-              href="/auth/register"
-              className="hidden sm:flex"
-            >
-              Register
+              Contact Us
             </Button>
           </>
         )}
@@ -192,14 +183,6 @@ export default function Navbar({ hotels, session }: Props) {
                   href="/auth/login"
                 >
                   Login
-                </DropdownItem>
-                <DropdownItem
-                  key="register"
-                  className={session ? 'hidden' : ''}
-                  as={Link}
-                  href="/auth/register"
-                >
-                  Register
                 </DropdownItem>
                 <DropdownItem
                   key="logout"
