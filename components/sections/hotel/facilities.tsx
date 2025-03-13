@@ -1,7 +1,6 @@
 'use client';
 import { Hotel } from '@/lib/interface';
-import { cn } from '@nextui-org/react';
-import Image from 'next/image';
+import { cn, Image } from '@nextui-org/react';
 
 interface Props {
   hotel: Hotel;
@@ -70,13 +69,16 @@ export default function Facilities({ hotel }: Props) {
         </div>
         {/* other facilities */}
         <div className="relative mt-24 flex h-full w-full max-w-7xl flex-col items-start justify-between gap-12">
-          <div className="flex w-full flex-col items-center justify-between gap-4 md:flex-row md:items-start">
+          <div className="flex w-full flex-col items-center justify-between gap-4">
             <h2 className="text-4xl font-medium md:text-7xl">
               Other <span className="text-primary">Existing</span> Facilities
             </h2>
-            <div className="grid grid-cols-3 gap-8">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-3">
               {hotel.otherFacilities.map((item) => (
-                <div key={item.name} className="flex w-32 flex-col">
+                <div
+                  key={item.name}
+                  className="flex max-w-[200px] flex-col transition-all hover:scale-105"
+                >
                   <Image
                     alt="hotel"
                     src={item.src}

@@ -145,7 +145,10 @@ export default function Banner({ hotel, weather }: Props) {
         ></div>
         <div className="relative flex flex-col items-center justify-center gap-12 px-4 pb-4 text-white md:px-12 lg:flex-row lg:justify-between">
           <div className="flex flex-col pt-8 lg:max-w-[50%]">
-            <div className="mb-8">
+            <h1 className="bg-gradient-to-r from-primary-400 via-primary-500 to-primary-700 bg-clip-text py-4 pb-8 text-7xl font-bold text-transparent drop-shadow-md">
+              {hotel.name}
+            </h1>
+            <div className="hidden">
               <Button
                 radius="full"
                 color="primary"
