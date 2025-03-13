@@ -2,8 +2,6 @@ import { Hotel } from '@/lib/interface';
 import {
   Button,
   Link,
-  Input,
-  DatePicker,
   Modal,
   ModalBody,
   ModalContent,

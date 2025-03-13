@@ -12,7 +12,6 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
-import { IconChevronDown } from '@tabler/icons-react';
 import { Hotel } from '@/lib/interface';
 import { Icon } from '@iconify/react/dist/iconify.js';
 import Image from 'next/image';
