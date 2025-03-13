@@ -21,11 +21,11 @@ export default function Facilities({ hotel }: Props) {
     <>
       <div className="relative mx-auto flex w-full max-w-7xl translate-y-0 flex-col items-center justify-between bg-cover px-4">
         <div className="relative flex h-full w-full max-w-7xl flex-col items-center justify-between gap-12">
-          <div className="flex w-full flex-col items-start justify-between gap-12 md:self-start">
+          <div className="flex w-full flex-col items-center justify-between gap-12 md:self-start">
             <h2 className="text-4xl font-medium md:text-7xl">
               About <span className="text-primary">Us</span>
             </h2>
-            <p className="max-w-5xl justify-end font-light text-default-500">
+            <p className="max-w-5xl justify-end text-center font-light text-default-500">
               {AboutUsMap[hotel.slug]}
             </p>
           </div>
@@ -45,7 +45,10 @@ export default function Facilities({ hotel }: Props) {
           )}
         >
           {hotel.premiumFacilities.map((item) => (
-            <div key={item.name} className="flex flex-col">
+            <div
+              key={item.name}
+              className="mx-auto flex max-w-[300px] flex-col"
+            >
               <Image
                 alt="hotel"
                 src={item.src}
