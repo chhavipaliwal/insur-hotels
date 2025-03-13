@@ -1,0 +1,12 @@
+digraph INFRA {
+  node [ color = "black", fillcolor = "#E6E6E6", height =1, style = "filled,bold,rounded", fontname = "Arial" ];
+  "S3Bucket" [ label = "S3Bucket
+(AWS::S3::Bucket)", shape =cylinder, fillcolor = "#FFF5CD" ];
+  "S3Client" [ label = "S3Client
+(AWS::IAM::Role)", shape =rectangle ];
+  "DeleteFolderLambda" [ label = "DeleteFolderLambda
+(AWS::Lambda::Function)", shape =rectangle, fillcolor = "#B7E0FF" ];
+  "S3Client" -> "S3Bucket";
+  "DeleteFolderLambda" -> "S3Bucket";
+  "DeleteFolderLambda" -> "S3Client";
+}

@@ -1,36 +1,174 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Insur Hotels - A Modern Hotel Management and Booking Platform
 
-## Getting Started
+Insur Hotels is a comprehensive hotel management and booking platform that enables hotel administrators to manage their properties while providing guests with a seamless booking experience. The platform combines robust administrative capabilities with an elegant user interface, offering features like real-time weather updates, dynamic content management, and integrated booking systems.
 
-First, run the development server:
+The application is built using Next.js 13+ with TypeScript, featuring a modern tech stack that includes MongoDB for data persistence, AWS S3 for file storage, and NextAuth for authentication. It implements a responsive design using Tailwind CSS and NextUI components, ensuring a consistent experience across devices. The platform provides separate interfaces for administrators and users, with administrators having access to comprehensive hotel management features including room management, booking oversight, and content customization.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Repository Structure
+```
+.
+├── app/                      # Next.js application routes and API endpoints
+│   ├── api/                 # API routes for authentication, hotels, rooms, etc.
+│   ├── dashboard/           # Admin dashboard pages and components
+│   └── [hotel]/            # Dynamic hotel pages
+├── components/              # Reusable React components
+│   ├── dashboard/          # Dashboard-specific components
+│   ├── sections/           # Page section components
+│   └── ui/                 # Common UI components
+├── lib/                    # Utility functions and configurations
+│   ├── db.ts              # Database connection setup
+│   ├── interface.ts       # TypeScript interfaces
+│   └── supabaseClient.ts  # Supabase client configuration
+├── models/                 # MongoDB models
+├── public/                # Static assets
+└── docker-compose.yml     # Docker configuration for development
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage Instructions
+### Prerequisites
+- Node.js 20.15.1 or higher
+- MongoDB database
+- AWS S3 bucket for file storage
+- Supabase account for additional storage
+- Docker (optional, for containerized development)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+# Clone the repository
+git clone <repository-url>
+cd insur-hotels
 
-## Learn More
+# Install dependencies
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# Set up environment variables
+cp .env.example .env.local
+# Edit .env.local with your configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start the development server
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+### Quick Start
+1. Configure your environment variables:
+```env
+NEXT_PUBLIC_MONGO_URL=your_mongodb_url
+NEXT_PUBLIC_AWS_ACCESS_KEY_ID=your_aws_key
+AWS_SECRET_ACCESS_KEY=your_aws_secret
+```
 
-## Deploy on Vercel
+2. Start the application:
+```bash
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Access the application:
+- Frontend: http://localhost:3000
+- Dashboard: http://localhost:3000/dashboard
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+### More Detailed Examples
+
+**Managing Hotels**
+```typescript
+// Add a new hotel
+POST /api/hotels
+{
+  "name": "Sample Hotel",
+  "description": "Luxury hotel in the heart of the city",
+  "location": "City Center",
+  "coordinates": {
+    "latitude": "12.345",
+    "longitude": "67.890"
+  }
+}
+```
+
+**Managing Rooms**
+```typescript
+// Add a new room
+POST /api/rooms
+{
+  "hotelId": "hotel_id",
+  "title": "Deluxe Suite",
+  "price": 200,
+  "maxGuests": 2
+}
+```
+
+### Troubleshooting
+
+**Common Issues**
+
+1. MongoDB Connection Issues
+```bash
+# Check MongoDB connection
+echo 'db.runCommand("ping")' | mongosh mongodb://localhost:27017/
+```
+
+2. S3 Upload Failures
+- Verify AWS credentials in .env.local
+- Check bucket permissions
+- Ensure file size is within limits (50MB for video, 2MB for photos)
+
+3. Authentication Issues
+- Clear browser cookies
+- Verify NextAuth configuration
+- Check user roles in database
+
+## Data Flow
+The application follows a structured data flow for hotel management and booking operations.
+
+```ascii
+[Client] → [Next.js API Routes] → [MongoDB]
+    ↓             ↑                   ↑
+[NextAuth] → [AWS S3/Supabase] → [Weather API]
+```
+
+Key Component Interactions:
+1. Client requests are handled by Next.js API routes
+2. Authentication is managed through NextAuth
+3. File uploads are processed through AWS S3
+4. Hotel data is stored in MongoDB
+5. Weather data is fetched from external API
+6. Real-time updates use server-side events
+7. Image optimization handled by Next.js Image component
+
+## Infrastructure
+
+![Infrastructure diagram](./docs/infra.svg)
+
+### AWS Resources
+- S3 Bucket: Stores hotel images and documents
+  - Configured with public read access
+  - Organized by hotel/room folders
+
+### Docker Configuration
+- Development container with Node.js 18 Alpine
+- Production-optimized multi-stage build
+- Volume mounts for hot reloading
+- Exposed port 3000
+
+## Deployment
+1. Prerequisites:
+   - AWS account with S3 access
+   - MongoDB Atlas cluster
+   - Node.js hosting platform
+
+2. Environment Setup:
+```bash
+# Production build
+npm run build
+
+# Start production server
+npm start
+```
+
+3. Docker Deployment:
+```bash
+# Build production image
+docker build -t insur-hotels --target production .
+
+# Run container
+docker run -p 3000:3000 insur-hotels
+```
