@@ -1,5 +1,4 @@
 import { SwipeCarousel } from '@/components/ui/swipe-carousel';
-import { formatPrice } from '@/functions/utility';
 import { Hotel, Room } from '@/lib/interface';
 import { cn } from '@/lib/utils';
 import { Icon } from '@iconify/react/dist/iconify.js';

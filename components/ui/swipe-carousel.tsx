@@ -2,6 +2,7 @@
 
 import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { motion, useMotionValue } from 'framer-motion';
+import { Button } from '@nextui-org/react';
 
 const imgs = [
   '/1.png',
@@ -61,6 +62,14 @@ export const SwipeCarousel = ({ imgs }: Props) => {
     }
   };
 
+  const handleNext = () => {
+    setImgIndex((prev) => (prev === imgs.length - 1 ? 0 : prev + 1));
+  };
+
+  const handlePrevious = () => {
+    setImgIndex((prev) => (prev === 0 ? imgs.length - 1 : prev - 1));
+  };
+
   return (
     <div className="relative overflow-hidden py-8">
       <motion.div
@@ -81,6 +90,55 @@ export const SwipeCarousel = ({ imgs }: Props) => {
       >
         <Images imgIndex={imgIndex} imgs={imgs} />
       </motion.div>
+
+      {/* Navigation Buttons */}
+      <Button
+        onClick={handlePrevious}
+        isIconOnly
+        radius="full"
+        aria-label="Previous slide"
+        variant="flat"
+        className="absolute left-0 top-1/2 z-10 -translate-y-1/2 backdrop-blur-lg"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          className="h-6 w-6"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M15.75 19.5L8.25 12l7.5-7.5"
+          />
+        </svg>
+      </Button>
+
+      <Button
+        onClick={handleNext}
+        isIconOnly
+        radius="full"
+        aria-label="Next slide"
+        variant="flat"
+        className="absolute right-0 top-1/2 z-10 -translate-y-1/2 backdrop-blur-lg"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          className="h-6 w-6"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M8.25 4.5l7.5 7.5-7.5 7.5"
+          />
+        </svg>
+      </Button>
 
       <Dots imgIndex={imgIndex} setImgIndex={setImgIndex} imgs={imgs} />
     </div>
