@@ -56,11 +56,11 @@ export default function Footer({ website, hotels }: Props) {
               isCompact
               className="max-w-sm"
             >
-              {hotels.map((hotel) => (
+              {hotels.slice(0, 3).map((hotel) => (
                 <AccordionItem
                   key={hotel._id}
                   aria-label={`${hotel.name} contact details`}
-                  title={hotel.name}
+                  title={`${hotel.name} - ${hotel.location}`}
                 >
                   <ul>
                     <li className="flex items-center gap-2">
