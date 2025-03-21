@@ -15,7 +15,7 @@ import {
   ModalHeader,
   useDisclosure,
   Tooltip
-} from "@heroui/react";
+} from '@heroui/react';
 import { useFormik } from 'formik';
 import { toast } from 'sonner';
 import * as Yup from 'yup';
@@ -213,7 +213,7 @@ export default function HotelCard({ hotel }: Props) {
                 onChange={(date) => {
                   formik.setFieldValue(
                     'checkIn',
-                    date.toString().split('T')[0]
+                    date?.toString().split('T')[0]
                   );
                 }}
                 className="col-span-2 sm:col-span-1"
@@ -233,7 +233,7 @@ export default function HotelCard({ hotel }: Props) {
                 onChange={(date) => {
                   formik.setFieldValue(
                     'checkOut',
-                    date.toString().split('T')[0]
+                    date?.toString().split('T')[0]
                   );
                 }}
                 className="col-span-2 sm:col-span-1"

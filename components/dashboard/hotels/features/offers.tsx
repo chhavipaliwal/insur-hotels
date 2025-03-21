@@ -10,7 +10,7 @@ import {
   ModalFooter,
   ModalHeader,
   Progress
-} from "@heroui/react";
+} from '@heroui/react';
 import { IconX, IconPencil, IconPlus } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import { parseDate } from '@internationalized/date';
@@ -223,10 +223,10 @@ export default function Offers({ hotel }: Props) {
                   <DatePicker
                     label="Start Date (MM-DD-YYYY)"
                     onChange={(date) => {
-                      console.log(date.toString().split('T')[0]);
+                      console.log(date?.toString().split('T')[0]);
                       formik.setFieldValue(
                         `offers[${index}].startDate`,
-                        date.toString().split('T')[0]
+                        date?.toString().split('T')[0]
                       );
                     }}
                     value={parseDate(formik.values.offers[index].startDate)}
@@ -235,10 +235,10 @@ export default function Offers({ hotel }: Props) {
                   <DatePicker
                     label="End Date (MM-DD-YYYY)"
                     onChange={(date) => {
-                      console.log(date.toString().split('T')[0]);
+                      console.log(date?.toString().split('T')[0]);
                       formik.setFieldValue(
                         `offers[${index}].endDate`,
-                        date.toString().split('T')[0]
+                        date?.toString().split('T')[0]
                       );
                     }}
                     value={parseDate(formik.values.offers[index].endDate)}

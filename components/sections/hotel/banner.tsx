@@ -11,7 +11,7 @@ import {
   DateInput,
   DatePicker,
   Input
-} from "@heroui/react";
+} from '@heroui/react';
 import { useFormik } from 'formik';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -251,7 +251,7 @@ export default function Banner({ hotel, weather }: Props) {
                   onChange={(date) => {
                     formik.setFieldValue(
                       'checkIn',
-                      date.toString().split('T')[0]
+                      date?.toString().split('T')[0]
                     );
                   }}
                   maxValue={today(getLocalTimeZone()).add({ years: 1 })}
@@ -272,7 +272,7 @@ export default function Banner({ hotel, weather }: Props) {
                   onChange={(date) => {
                     formik.setFieldValue(
                       'checkOut',
-                      date.toString().split('T')[0]
+                      date?.toString().split('T')[0]
                     );
                   }}
                   maxValue={today(getLocalTimeZone()).add({ years: 1 })}
