@@ -7,9 +7,9 @@ import {
   Divider,
   Input,
   Link as NextLink
-} from '@nextui-org/react';
+} from "@heroui/react";
 import Link from 'next/link';
-import { Image } from '@nextui-org/react';
+import { Image } from "@heroui/react";
 import { Hotel, Website } from '@/lib/interface';
 import { toast } from 'sonner';
 import { useFormik } from 'formik';

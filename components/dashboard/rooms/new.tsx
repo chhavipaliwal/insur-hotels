@@ -17,7 +17,7 @@ import {
   Select,
   SelectItem,
   Chip
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconPencil, IconPlus, IconX } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import React from 'react';

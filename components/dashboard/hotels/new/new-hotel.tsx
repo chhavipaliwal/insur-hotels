@@ -16,7 +16,7 @@ import {
   ModalContent,
   ModalFooter,
   ModalHeader
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconPencil } from '@tabler/icons-react';
 import axios from 'axios';
 import { useFormik } from 'formik';

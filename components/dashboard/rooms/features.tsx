@@ -2,7 +2,7 @@
 
 import { Room } from '@/lib/interface';
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { Button, Chip, Divider, Input } from '@nextui-org/react';
+import { Button, Chip, Divider, Input } from "@heroui/react";
 import { useFormik } from 'formik';
 import { toast } from 'sonner';
 

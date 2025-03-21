@@ -1,6 +1,6 @@
 import { CircleArrowUp, CloudSunRain } from 'lucide-react';
 import Counter from './text/counter';
-import { Card } from '@nextui-org/react';
+import { Card } from "@heroui/react";
 import Link from 'next/link';
 import { Weather } from '@/lib/weather';
 

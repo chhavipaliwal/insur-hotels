@@ -10,7 +10,7 @@ import {
   ModalFooter,
   ModalHeader,
   Progress
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconX, IconPencil, IconPlus } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import { parseDate } from '@internationalized/date';

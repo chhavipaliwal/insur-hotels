@@ -12,7 +12,7 @@ import {
   ModalHeader,
   Progress,
   Tooltip
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { Icon } from '@iconify/react/dist/iconify.js';
 import { IconPencil, IconTrash, IconPlus, IconX } from '@tabler/icons-react';
 import { toast } from 'sonner';

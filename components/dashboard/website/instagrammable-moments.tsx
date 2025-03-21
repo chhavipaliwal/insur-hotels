@@ -11,7 +11,7 @@ import {
   ModalFooter,
   ModalHeader,
   Progress
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconUpload } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import { useRouter } from 'next/navigation';

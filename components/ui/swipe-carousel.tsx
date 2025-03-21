@@ -2,7 +2,7 @@
 
 import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { motion, useMotionValue } from 'framer-motion';
-import { Button } from '@nextui-org/react';
+import { Button } from "@heroui/react";
 
 const imgs = [
   '/1.png',

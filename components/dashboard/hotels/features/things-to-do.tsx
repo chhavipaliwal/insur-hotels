@@ -1,7 +1,7 @@
 import React from 'react';
 import { Hotel } from '@/lib/interface';
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { Button, Input, Link, Textarea } from '@nextui-org/react';
+import { Button, Input, Link, Textarea } from "@heroui/react";
 import { IconPlus, IconX } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import { toast } from 'sonner';

@@ -31,7 +31,7 @@ import {
   ModalContent,
   ModalFooter,
   useDisclosure
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { useFormik } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -429,7 +429,7 @@ export default function Rooms({ rooms }: RoomProps) {
             >
               {(columnKey) => (
                 // @ts-ignore
-                <TableCell>{renderCell(item, columnKey)}</TableCell>
+                (<TableCell>{renderCell(item, columnKey)}</TableCell>)
               )}
             </TableRow>
           )}

@@ -11,7 +11,7 @@ import {
   Input,
   Tab,
   Tabs
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { useFormik } from 'formik';
 import Image from 'next/image';
 import Link from 'next/link';

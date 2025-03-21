@@ -1,5 +1,5 @@
 'use client';
-import { Button, Card, Link } from '@nextui-org/react';
+import { Button, Card, Link } from "@heroui/react";
 import { useEffect, useState } from 'react';
 
 export default function Cookies() {

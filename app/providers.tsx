@@ -1,13 +1,18 @@
 'use client';
 
-import { NextUIProvider } from '@nextui-org/react';
+import { HeroUIProvider, ToastProvider } from '@heroui/react';
 import React, { useEffect } from 'react';
 import { SessionProvider } from 'next-auth/react';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <NextUIProvider>
+    <HeroUIProvider>
+      <ToastProvider
+        toastProps={{
+          shouldShowTimeoutProgress: true
+        }}
+      />
       <SessionProvider>{children}</SessionProvider>
-    </NextUIProvider>
+    </HeroUIProvider>
   );
 }

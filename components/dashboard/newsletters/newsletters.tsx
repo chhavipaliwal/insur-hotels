@@ -29,7 +29,7 @@ import {
   ModalFooter,
   useDisclosure,
   Tooltip
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconTableExport } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import { useRouter } from 'next/navigation';
@@ -397,7 +397,7 @@ export default function Newsletters({ newsletters }: Props) {
             >
               {(columnKey) => (
                 // @ts-ignore
-                <TableCell>{renderCell(item, columnKey)}</TableCell>
+                (<TableCell>{renderCell(item, columnKey)}</TableCell>)
               )}
             </TableRow>
           )}

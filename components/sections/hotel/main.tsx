@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Tabs, Tab } from '@nextui-org/react';
+import { Tabs, Tab } from "@heroui/react";
 import Facilities from './facilities';
 import Rooms from './rooms';
 import WhenToVisit from './when-to-visit';

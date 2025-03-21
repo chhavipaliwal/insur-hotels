@@ -4,7 +4,7 @@ import Iphone15Pro from '@/components/magicui/iphone-15-pro';
 import { Hotel, Website } from '@/lib/interface';
 import { cn } from '@/lib/utils';
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { Button, Card } from '@nextui-org/react';
+import { Button, Card } from "@heroui/react";
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';

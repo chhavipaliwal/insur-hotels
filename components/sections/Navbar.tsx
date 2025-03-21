@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import {
+  addToast,
   Avatar,
   Button,
   Dropdown,
@@ -8,7 +9,7 @@ import {
   DropdownMenu,
   DropdownSection,
   DropdownTrigger
-} from '@nextui-org/react';
+} from '@heroui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
@@ -160,6 +161,26 @@ export default function Navbar({ hotels, session }: Props) {
                   startContent={<Icon icon="solar:mailbox-linear" width={20} />}
                   onPress={() => {
                     navigator.clipboard.writeText('reservations@seraibagh.com');
+                    addToast({
+                      title: 'Email copied to clipboard',
+                      color: 'success',
+                      endContent: (
+                        <Button
+                          color="success"
+                          size="sm"
+                          onPress={() => {
+                            window.open(
+                              'mailto:reservations@seraibagh.com',
+                              '_blank'
+                            );
+                          }}
+                          variant="flat"
+                          aria-label="Copy to clipboard"
+                        >
+                          Send Email
+                        </Button>
+                      )
+                    });
                   }}
                 >
                   reservations@seraibagh.com
@@ -170,6 +191,25 @@ export default function Navbar({ hotels, session }: Props) {
                   key="phone"
                   className="items-start"
                   startContent={<Icon icon="solar:phone-linear" width={20} />}
+                  onPress={() => {
+                    navigator.clipboard.writeText('+91 9509194091');
+                    addToast({
+                      title: 'Phone number copied to clipboard',
+                      color: 'success',
+                      endContent: (
+                        <Button
+                          color="success"
+                          size="sm"
+                          onPress={() => {
+                            window.open('tel:919509194091', '_blank');
+                          }}
+                          variant="flat"
+                        >
+                          Call Now
+                        </Button>
+                      )
+                    });
+                  }}
                 >
                   +91 9509194091
                 </DropdownItem>
@@ -213,6 +253,7 @@ export default function Navbar({ hotels, session }: Props) {
                   hidden
                   className={session ? 'hidden' : ''}
                   as={Link}
+                  key="login"
                   href="/auth/login"
                 >
                   Login

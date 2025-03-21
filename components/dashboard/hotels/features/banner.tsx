@@ -2,7 +2,7 @@
 
 import { Hotel } from '@/lib/interface';
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { Button, Input } from '@nextui-org/react';
+import { Button, Input } from "@heroui/react";
 import { IconPencil } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import React from 'react';

@@ -1,5 +1,5 @@
 import { Website } from '@/lib/interface';
-import { Button } from '@nextui-org/react';
+import { Button } from "@heroui/react";
 import Image from 'next/image';
 import Link from 'next/link';
 

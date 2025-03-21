@@ -9,7 +9,7 @@ import {
   ModalFooter,
   ModalHeader,
   Progress
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconX, IconPencil, IconPlus } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import { Icon } from '@iconify/react/dist/iconify.js';

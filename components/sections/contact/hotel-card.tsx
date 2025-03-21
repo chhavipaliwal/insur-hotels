@@ -15,7 +15,7 @@ import {
   ModalHeader,
   useDisclosure,
   Tooltip
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { useFormik } from 'formik';
 import { toast } from 'sonner';
 import * as Yup from 'yup';

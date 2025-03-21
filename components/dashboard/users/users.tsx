@@ -33,7 +33,7 @@ import {
   ModalFooter,
   useDisclosure,
   Tooltip
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconTableExport } from '@tabler/icons-react';
 import Link from 'next/link';
 import React from 'react';
@@ -476,7 +476,7 @@ export default function Users({ users }: UsersProps) {
             <TableRow key={item._id}>
               {(columnKey) => (
                 // @ts-ignore
-                <TableCell>{renderCell(item, columnKey)}</TableCell>
+                (<TableCell>{renderCell(item, columnKey)}</TableCell>)
               )}
             </TableRow>
           )}

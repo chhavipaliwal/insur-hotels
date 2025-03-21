@@ -2,7 +2,7 @@
 import React from 'react';
 import { Hotel } from '@/lib/interface';
 import Image from 'next/image';
-import { Accordion, AccordionItem } from '@nextui-org/react';
+import { Accordion, AccordionItem } from "@heroui/react";
 
 interface Props {
   hotel: Hotel;

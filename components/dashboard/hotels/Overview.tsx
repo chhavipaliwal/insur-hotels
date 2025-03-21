@@ -17,7 +17,7 @@ import {
   Select,
   SelectItem,
   Textarea
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { IconPencil } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import React from 'react';

@@ -2,7 +2,7 @@
 
 import Overview from '@/components/dashboard/hotels/Overview';
 import { Hotel as HotelInterface } from '@/lib/interface';
-import { Tabs, Tab } from '@nextui-org/react';
+import { Tabs, Tab } from "@heroui/react";
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';

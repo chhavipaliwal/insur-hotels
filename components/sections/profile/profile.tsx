@@ -15,7 +15,7 @@
 // import { PhotoIcon, UserCircleIcon } from '@heroicons/react/24/solid'
 'use client';
 
-import { Button, Input, Textarea } from '@nextui-org/react';
+import { Button, Input, Textarea } from "@heroui/react";
 import { useFormik } from 'formik';
 
 export default function Example() {

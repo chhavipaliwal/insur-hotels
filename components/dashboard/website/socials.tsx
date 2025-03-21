@@ -1,6 +1,6 @@
 import { Website } from '@/lib/interface';
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { Avatar, Button, Input, Link } from '@nextui-org/react';
+import { Avatar, Button, Input, Link } from "@heroui/react";
 import { IconPlus } from '@tabler/icons-react';
 import { useFormik } from 'formik';
 import slugify from 'slugify';

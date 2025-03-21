@@ -1,7 +1,7 @@
 'use client';
 
 import { Icon } from '@iconify/react/dist/iconify.js';
-import { Button, Input } from '@nextui-org/react';
+import { Button, Input } from "@heroui/react";
 import { useFormik } from 'formik';
 import { useRouter } from 'next/navigation';
 import slugify from 'slugify';

@@ -3,7 +3,7 @@
 import WeatherCard from '@/components/animata/weather-widget';
 import { Hotel } from '@/lib/interface';
 import { Weather } from '@/lib/weather';
-import { Accordion, AccordionItem } from '@nextui-org/react';
+import { Accordion, AccordionItem } from "@heroui/react";
 
 interface Props {
   hotel: Hotel;

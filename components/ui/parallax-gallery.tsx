@@ -12,7 +12,7 @@ import {
   useDisclosure,
   Button,
   ModalHeader
-} from '@nextui-org/react';
+} from "@heroui/react";
 import {
   IconArrowNarrowLeft,
   IconArrowNarrowRight,

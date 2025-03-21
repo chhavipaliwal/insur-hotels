@@ -8,7 +8,7 @@ import {
   Button,
   Breadcrumbs as NextUIBreadcrumbs,
   BreadcrumbItem
-} from '@nextui-org/react';
+} from "@heroui/react";
 import { Icon } from '@iconify/react';
 import React, { useEffect, useState } from 'react';
 import Sidebar from '@/components/dashboard/sidebar/sidebar';

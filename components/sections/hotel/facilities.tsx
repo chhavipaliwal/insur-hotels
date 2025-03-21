@@ -1,6 +1,6 @@
 'use client';
 import { Hotel } from '@/lib/interface';
-import { cn, Image } from '@nextui-org/react';
+import { cn, Image } from "@heroui/react";
 
 interface Props {
   hotel: Hotel;
