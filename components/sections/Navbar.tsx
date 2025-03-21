@@ -1,7 +1,6 @@
 'use client';
 import React from 'react';
 import {
-  addToast,
   Avatar,
   Button,
   Dropdown,
@@ -234,22 +233,40 @@ export default function Navbar({ hotels, session }: Props) {
               </Button>
             </DropdownTrigger>
             <DropdownMenu>
+              <DropdownSection title="Contact Us" showDivider>
+                <DropdownItem
+                  key="phone"
+                  onPress={() => {
+                    window.open('tel:9509194091');
+                  }}
+                >
+                  +91 9509194091
+                </DropdownItem>
+                <DropdownItem
+                  key="email"
+                  onPress={() => {
+                    window.open('mailto:reservations@seraibagh.com');
+                  }}
+                >
+                  reservations@seraibagh.com
+                </DropdownItem>
+              </DropdownSection>
               <DropdownSection title="More of Us" showDivider>
-                <DropdownItem key="about" as={Link} href="/about">
+                <DropdownItem key="about" href="/about">
                   About Us
                 </DropdownItem>
-                <DropdownItem key="contact" as={Link} href="/contact">
+                <DropdownItem key="contact" href="/contact">
                   Contact
                 </DropdownItem>
               </DropdownSection>
               <DropdownSection title="Locations" showDivider>
-                <DropdownItem key="seraibagh" as={Link} href="/seraibagh">
+                <DropdownItem key="seraibagh" href="/seraibagh">
                   Ranthambore
                 </DropdownItem>
-                <DropdownItem key="riverwalk" as={Link} href="/riverwalk">
+                <DropdownItem key="riverwalk" href="/riverwalk">
                   Jim Corbett
                 </DropdownItem>
-                <DropdownItem key="winged-villa" as={Link} href="/winged-villa">
+                <DropdownItem key="winged-villa" href="/winged-villa">
                   Bhimtal
                 </DropdownItem>
               </DropdownSection>
