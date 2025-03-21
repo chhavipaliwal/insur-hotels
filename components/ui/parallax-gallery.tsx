@@ -13,7 +13,6 @@ import {
   Button,
   ModalHeader
 } from '@nextui-org/react';
-import { Icon } from '@iconify/react/dist/iconify.js';
 import {
   IconArrowNarrowLeft,
   IconArrowNarrowRight,
@@ -33,6 +32,8 @@ export const ParallaxGallery = ({
     offset: ['start start', 'end start']
   });
 
+  console.log(images);
+
   const translateFirst = useTransform(scrollYProgress, [0, 1], [0, -200]);
   const translateSecond = useTransform(scrollYProgress, [0, 1], [0, 200]);
   const translateThird = useTransform(scrollYProgress, [0, 1], [0, -200]);
@@ -44,7 +45,7 @@ export const ParallaxGallery = ({
   const thirdPart = images.slice(2 * third);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [direction, setDirection] = useState(0); // To control slide direction
+  const [direction, setDirection] = useState(0);
   const imageModal = useDisclosure();
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -55,7 +56,7 @@ export const ParallaxGallery = ({
   };
 
   const handleNext = () => {
-    setDirection(1); // Moving forward
+    setDirection(1);
     setSelectedIndex((prevIndex) => {
       const newIndex = prevIndex + 1;
       // Check if we reached the end

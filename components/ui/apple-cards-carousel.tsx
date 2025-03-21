@@ -235,7 +235,7 @@ export const Card = ({
                 layoutId={
                   layout ? `description-${card.description}` : undefined
                 }
-                className="mt-4 text-2xl font-semibold leading-relaxed text-neutral-700 dark:text-white md:text-5xl"
+                className="mt-4 text-2xl font-medium leading-relaxed text-default-700"
               >
                 {card.description}
               </motion.p>

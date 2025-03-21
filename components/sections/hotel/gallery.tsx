@@ -2,7 +2,6 @@
 
 import { ParallaxGallery } from '@/components/ui/parallax-gallery';
 import { Hotel } from '@/lib/interface';
-import { Accordion, AccordionItem, ScrollShadow } from '@nextui-org/react';
 
 interface Props {
   hotel: Hotel;
