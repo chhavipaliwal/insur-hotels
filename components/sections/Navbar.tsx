@@ -132,17 +132,22 @@ export default function Navbar({ hotels, session }: Props) {
             </Dropdown>
           </>
         ) : (
-          <>
-            <Button
-              radius="full"
-              variant="light"
-              as={Link}
-              className="hidden sm:flex"
-              href="/auth/login"
+          <div className="hidden items-center gap-4 lg:flex">
+            <Link
+              href="tel:9509194091"
+              className="flex items-center gap-1 hover:underline"
             >
-              Login
-            </Button>
-            <Dropdown placement="bottom-end">
+              <Icon icon="solar:phone-linear" width={20} />
+              9509194091
+            </Link>
+            <Link
+              href="mailto:reservations@seraibagh.com"
+              className="flex items-center gap-1 hover:underline"
+            >
+              <Icon icon="solar:mailbox-linear" width={20} />
+              reservations@seraibagh.com
+            </Link>
+            {/* <Dropdown placement="bottom-end">
               <DropdownTrigger>
                 <Button
                   radius="full"
@@ -214,8 +219,8 @@ export default function Navbar({ hotels, session }: Props) {
                   +91 9509194091
                 </DropdownItem>
               </DropdownMenu>
-            </Dropdown>
-          </>
+            </Dropdown> */}
+          </div>
         )}
         <div className="lg:hidden">
           <Dropdown aria-label="More of Us">
