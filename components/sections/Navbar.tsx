@@ -141,15 +141,40 @@ export default function Navbar({ hotels, session }: Props) {
             >
               Login
             </Button>
-            <Button
-              radius="full"
-              variant="bordered"
-              as={Link}
-              className="hidden sm:flex"
-              href="/contact"
-            >
-              Contact Us
-            </Button>
+            <Dropdown placement="bottom-end">
+              <DropdownTrigger>
+                <Button
+                  radius="full"
+                  variant="bordered"
+                  className="hidden sm:flex"
+                >
+                  Contact Us
+                </Button>
+              </DropdownTrigger>
+              <DropdownMenu>
+                <DropdownItem
+                  // href="mailto:reservations@seraibagh.com"
+                  // target="BLANK"
+                  key="email"
+                  className="items-start"
+                  startContent={<Icon icon="solar:mailbox-linear" width={20} />}
+                  onPress={() => {
+                    navigator.clipboard.writeText('reservations@seraibagh.com');
+                  }}
+                >
+                  reservations@seraibagh.com
+                </DropdownItem>
+                <DropdownItem
+                  href="tel:919509194091"
+                  target="BLANK"
+                  key="phone"
+                  className="items-start"
+                  startContent={<Icon icon="solar:phone-linear" width={20} />}
+                >
+                  +91 9509194091
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
           </>
         )}
         <div className="lg:hidden">
